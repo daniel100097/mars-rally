@@ -6,6 +6,14 @@ and everything finer (rocks, ripples, craters, ledges) is generated on the spot.
 Three.js draws it. Rust, compiled to WebAssembly, does the rest: elevation decoding, terrain meshes, level of detail,
 vehicle physics, route planning, opponents and race logic.
 
+![Three cars side by side on a dirt track through Juventae Chasma](docs/race.jpg)
+
+| | |
+|---|---|
+| ![Eight cars in different colours, each with a name tag](docs/friends.jpg) Up to eight friends in one room | ![A town with ring roads, towers, domes and a launch pad inside a race track](docs/town.jpg) Build a town, then race round it |
+| ![The same kind of town at night, windows and street lamps lit](docs/night.jpg) After dark | ![Mars from space beside the menu](docs/planet.jpg) Click anywhere on the planet to land there |
+| ![The car in a canyon with Phobos above the ridge](docs/phobos.jpg) Phobos over Juventae Chasma | ![The car on white ice with dust devils far off](docs/ice.jpg) Ice in Korolev crater, dust devils far off |
+
 ## Run it
 
 Needs Node 22+, Rust, and `rustup target add wasm32-unknown-unknown`.
