@@ -1,0 +1,314 @@
+{
+ "base": "https://planetarydems.s3.us-west-2.amazonaws.com/mars/mesa/v1/",
+ "files": {
+  "dem": {
+   "url": "dem/mesa_mars_dem_18m_v1.tif",
+   "levels": [
+    {
+     "w": 1185494,
+     "h": 592747,
+     "tile": 512,
+     "offsets": 616,
+     "offsetBytes": 8,
+     "counts": 21456040,
+     "countBytes": 4,
+     "predictor": 3,
+     "compression": 8
+    },
+    {
+     "w": 592747,
+     "h": 296373,
+     "tile": 512,
+     "offsets": 32185652,
+     "offsetBytes": 8,
+     "counts": 37549508,
+     "countBytes": 4,
+     "predictor": 3,
+     "compression": 8
+    },
+    {
+     "w": 296373,
+     "h": 148186,
+     "tile": 512,
+     "offsets": 40231752,
+     "offsetBytes": 8,
+     "counts": 41575032,
+     "countBytes": 4,
+     "predictor": 3,
+     "compression": 8
+    },
+    {
+     "w": 148186,
+     "h": 74093,
+     "tile": 512,
+     "offsets": 42246988,
+     "offsetBytes": 8,
+     "counts": 42583388,
+     "countBytes": 4,
+     "predictor": 3,
+     "compression": 8
+    },
+    {
+     "w": 74093,
+     "h": 37046,
+     "tile": 512,
+     "offsets": 42751904,
+     "offsetBytes": 8,
+     "counts": 42836584,
+     "countBytes": 4,
+     "predictor": 3,
+     "compression": 8
+    },
+    {
+     "w": 37046,
+     "h": 18523,
+     "tile": 512,
+     "offsets": 42879244,
+     "offsetBytes": 8,
+     "counts": 42900852,
+     "countBytes": 4,
+     "predictor": 3,
+     "compression": 8
+    },
+    {
+     "w": 18523,
+     "h": 9261,
+     "tile": 512,
+     "offsets": 42911976,
+     "offsetBytes": 8,
+     "counts": 42917600,
+     "countBytes": 4,
+     "predictor": 3,
+     "compression": 8
+    },
+    {
+     "w": 9261,
+     "h": 4630,
+     "tile": 512,
+     "offsets": 42920732,
+     "offsetBytes": 8,
+     "counts": 42922252,
+     "countBytes": 4,
+     "predictor": 3,
+     "compression": 8
+    },
+    {
+     "w": 4630,
+     "h": 2315,
+     "tile": 512,
+     "offsets": 42923328,
+     "offsetBytes": 8,
+     "counts": 42923728,
+     "countBytes": 4,
+     "predictor": 3,
+     "compression": 8
+    },
+    {
+     "w": 2315,
+     "h": 1157,
+     "tile": 512,
+     "offsets": 42924244,
+     "offsetBytes": 8,
+     "counts": 42924364,
+     "countBytes": 4,
+     "predictor": 3,
+     "compression": 8
+    },
+    {
+     "w": 1157,
+     "h": 578,
+     "tile": 512,
+     "offsets": 42924744,
+     "offsetBytes": 8,
+     "counts": 42924792,
+     "countBytes": 4,
+     "predictor": 3,
+     "compression": 8
+    },
+    {
+     "w": 578,
+     "h": 289,
+     "tile": 512,
+     "offsets": 42925132,
+     "offsetBytes": 8,
+     "counts": 433267,
+     "countBytes": 4,
+     "predictor": 3,
+     "compression": 8
+    },
+    {
+     "w": 289,
+     "h": 144,
+     "tile": 512,
+     "offsets": 42925468,
+     "offsetBytes": 8,
+     "counts": 128878,
+     "countBytes": 4,
+     "predictor": 3,
+     "compression": 8,
+     "single": true
+    }
+   ]
+  },
+  "img": {
+   "url": "ctx_image/mesa_ctx_image_6m_v1.tif",
+   "levels": [
+    {
+     "w": 3556482,
+     "h": 1778241,
+     "tile": 512,
+     "offsets": 616,
+     "offsetBytes": 8,
+     "counts": 193071640,
+     "countBytes": 4,
+     "predictor": 2,
+     "compression": 8
+    },
+    {
+     "w": 1778241,
+     "h": 889120,
+     "tile": 512,
+     "offsets": 289608652,
+     "offsetBytes": 8,
+     "counts": 337883356,
+     "countBytes": 4,
+     "predictor": 2,
+     "compression": 8
+    },
+    {
+     "w": 889120,
+     "h": 444560,
+     "tile": 512,
+     "offsets": 362021024,
+     "offsetBytes": 8,
+     "counts": 374096648,
+     "countBytes": 4,
+     "predictor": 2,
+     "compression": 8
+    },
+    {
+     "w": 444560,
+     "h": 222280,
+     "tile": 512,
+     "offsets": 380134780,
+     "offsetBytes": 8,
+     "counts": 383158900,
+     "countBytes": 4,
+     "predictor": 2,
+     "compression": 8
+    },
+    {
+     "w": 222280,
+     "h": 111140,
+     "tile": 512,
+     "offsets": 384671280,
+     "offsetBytes": 8,
+     "counts": 385429920,
+     "countBytes": 4,
+     "predictor": 2,
+     "compression": 8
+    },
+    {
+     "w": 111140,
+     "h": 55570,
+     "tile": 512,
+     "offsets": 385809556,
+     "offsetBytes": 8,
+     "counts": 385999652,
+     "countBytes": 4,
+     "predictor": 2,
+     "compression": 8
+    },
+    {
+     "w": 55570,
+     "h": 27785,
+     "tile": 512,
+     "offsets": 386095016,
+     "offsetBytes": 8,
+     "counts": 386142976,
+     "countBytes": 4,
+     "predictor": 2,
+     "compression": 8
+    },
+    {
+     "w": 27785,
+     "h": 13892,
+     "tile": 512,
+     "offsets": 386167276,
+     "offsetBytes": 8,
+     "counts": 386179596,
+     "countBytes": 4,
+     "predictor": 2,
+     "compression": 8
+    },
+    {
+     "w": 13892,
+     "h": 6946,
+     "tile": 512,
+     "offsets": 386186072,
+     "offsetBytes": 8,
+     "counts": 386189208,
+     "countBytes": 4,
+     "predictor": 2,
+     "compression": 8
+    },
+    {
+     "w": 6946,
+     "h": 3473,
+     "tile": 512,
+     "offsets": 386191092,
+     "offsetBytes": 8,
+     "counts": 386191876,
+     "countBytes": 4,
+     "predictor": 2,
+     "compression": 8
+    },
+    {
+     "w": 3473,
+     "h": 1736,
+     "tile": 512,
+     "offsets": 386192584,
+     "offsetBytes": 8,
+     "counts": 386192808,
+     "countBytes": 4,
+     "predictor": 2,
+     "compression": 8
+    },
+    {
+     "w": 1736,
+     "h": 868,
+     "tile": 512,
+     "offsets": 386193236,
+     "offsetBytes": 8,
+     "counts": 386193300,
+     "countBytes": 4,
+     "predictor": 2,
+     "compression": 8
+    },
+    {
+     "w": 868,
+     "h": 434,
+     "tile": 512,
+     "offsets": 386193648,
+     "offsetBytes": 8,
+     "counts": 191870,
+     "countBytes": 4,
+     "predictor": 2,
+     "compression": 8
+    },
+    {
+     "w": 434,
+     "h": 217,
+     "tile": 512,
+     "offsets": 386193984,
+     "offsetBytes": 8,
+     "counts": 81612,
+     "countBytes": 4,
+     "predictor": 2,
+     "compression": 8,
+     "single": true
+    }
+   ]
+  }
+ }
+}

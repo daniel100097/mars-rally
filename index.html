@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>Mars Rally</title>
+  <meta name="description" content="Drive and race anywhere on Mars, on real terrain streamed from orbiter data." />
+  <meta name="theme-color" content="#120d0a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23c4562a'/%3E%3Cpath d='M4 20q7-6 13-1t12-3' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body data-screen="boot">
+  <canvas id="view" aria-label="Mars"></canvas>
+
+  <div id="boot" class="boot">
+    <h1>Mars Rally</h1>
+    <p id="boot-text">Loading the planet</p>
+    <div class="bar"><i id="boot-bar"></i></div>
+  </div>
+
+  <aside id="menu" class="panel" aria-label="Choose where to drive">
+    <header><h1><i class="mark" aria-hidden="true"></i>Mars Rally</h1></header>
+    <div class="search">
+      <input id="search" type="search" placeholder="Search 2,055 places, or lat, lon" autocomplete="off" spellcheck="false" aria-label="Search places on Mars" />
+      <ul id="results" role="listbox" hidden></ul>
+    </div>
+    <div class="scroll">
+      <div id="tabs" class="tabs" role="tablist"><button role="tab" data-tab="places">Places</button><button role="tab" data-tab="robots">Robots</button><button role="tab" data-tab="towns">Your towns</button></div>
+      <section id="sites" class="sites" aria-label="Places"></section>
+    </div>
+    <section class="card">
+        <div class="where">
+          <h2 id="place">Juventae Chasma</h2>
+          <p id="place-at"></p>
+        </div>
+        <div id="modes" class="seg" role="radiogroup" aria-label="Mode">
+          <button role="radio" data-mode="free">Roam</button>
+          <button role="radio" data-mode="circuit">Circuit</button>
+          <button role="radio" data-mode="sprint">Sprint</button>
+          <button role="radio" data-mode="trek">Trek</button>
+          <button role="radio" data-mode="build">Build</button>
+        </div>
+        <p id="mode-text" class="hint"></p>
+        <div id="options" class="options">
+          <label data-for="circuit">Laps<select id="laps"><option>1</option><option selected>2</option><option>3</option><option>5</option></select></label>
+          <label data-for="circuit sprint trek">Rivals<select id="rivals"><option value="0">None</option><option value="1">1</option><option value="3" selected>3</option><option value="5">5</option></select></label>
+          <label data-for="circuit sprint trek">Pace<select id="skill"><option value="0.78">Relaxed</option><option value="0.92" selected>Quick</option><option value="1.06">Fierce</option></select></label>
+          <label data-for="circuit sprint">Course<select id="seed"><option value="1">A</option><option value="2">B</option><option value="3">C</option><option value="4">D</option></select></label>
+          <label>Sun<select id="hour"><option value="7.2">Early morning</option><option value="10">Morning</option><option value="12.6">Midday</option><option value="15.3" selected>Afternoon</option><option value="17.55">Sunset</option><option value="21">Night</option></select></label>
+          <label>Graphics<select id="quality"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
+        </div>
+        <button id="go" class="go">Drive</button>
+        <button id="cup" class="plain">Mars Cup: five circuits, five rivals</button>
+        <button data-room="Play with friends" class="plain">Play with friends</button>
+    </section>
+    <footer><button id="about" class="link">Data and credits</button><button id="keys" class="link">Controls</button></footer>
+  </aside>
+  <p id="globe-tip" class="globe-tip">Drag to turn, scroll to zoom, click any spot to land there</p>
+
+  <div id="pins" class="pins" aria-hidden="true"></div>
+
+  <div id="build" class="build">
+    <section class="town">
+      <input id="b-name" maxlength="40" aria-label="Name of the town" spellcheck="false" />
+      <p class="people"><b id="b-people">0</b> people</p>
+      <ul>
+        <li id="b-power">Power, kW<b></b><span class="bar"><i></i></span></li>
+        <li id="b-water">Water<b></b><span class="bar"><i></i></span></li>
+        <li id="b-food">Food<b></b><span class="bar"><i></i></span></li>
+      </ul>
+      <p id="b-need" class="hint"></p>
+      <button id="b-grow" class="plain">Grow a town here</button>
+    </section>
+    <section class="acts">
+      <select id="b-hour" aria-label="Time of day"><option value="7.2">Early morning</option><option value="10">Morning</option><option value="12.6">Midday</option><option value="15.3">Afternoon</option><option value="17.55">Sunset</option><option value="21">Night</option></select>
+      <button id="b-undo" class="plain" title="Undo (Ctrl Z)">Undo</button>
+      <button id="b-share" class="plain">Share</button>
+      <button data-room="Friends" class="plain">Friends</button>
+      <button id="b-quit" class="plain">Planet</button>
+      <button id="b-drive" class="go">Drive</button>
+    </section>
+    <section id="b-pick" class="pick" hidden><b id="b-pick-name"></b><button id="b-race" class="go">Race here</button><button id="b-launch" class="go">Launch</button><button id="b-remove" class="plain">Remove</button></section>
+    <div class="dock"><p id="b-hint" class="hint"></p><nav id="b-tools" class="tools" aria-label="What to build"></nav></div>
+    <p id="b-note" class="note"></p>
+  </div>
+
+  <div id="tags" class="tags" aria-hidden="true"></div>
+
+  <div id="landing" class="landing" role="status" aria-live="polite">
+    <h2 id="land-place"></h2>
+    <p id="land-text"></p>
+    <div class="bar"><i id="land-bar"></i></div>
+    <button id="land-cancel" class="link">Cancel</button>
+  </div>
+
+  <div id="hud" class="hud" aria-hidden="true">
+    <div class="tl"><b id="h-place"></b><span id="h-at"></span></div>
+    <div class="top" id="h-race">
+      <div><small>Position</small><b id="h-pos"></b></div>
+      <div class="wide"><small id="h-clock-label">Time</small><b id="h-clock"></b></div>
+      <div><small id="h-lap-label">Lap</small><b id="h-lap"></b></div>
+    </div>
+    <div class="tr"><button id="h-pause" title="Pause (Esc)" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" /></svg></button></div>
+    <canvas id="map" width="440" height="440"></canvas>
+    <div class="speed">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <path class="track" d="M41.6 158.4A82 82 0 1 1 158.4 158.4" /><path id="h-arc" class="arc" d="M41.6 158.4A82 82 0 1 1 158.4 158.4" pathLength="100" />
+        <path class="track thin" d="M52 148A68 68 0 1 1 148 148" /><path id="h-boost" class="boost" d="M52 148A68 68 0 1 1 148 148" pathLength="100" />
+      </svg>
+      <b id="h-speed">0</b><small>km/h</small><em id="h-extra"></em>
+    </div>
+    <p id="h-msg" class="msg"></p>
+    <p id="h-note" class="note"></p>
+    <p class="credit">Terrain: MESA (MIT), CTX: NASA/JPL/MSSS/The Murray Lab</p>
+    <div id="touch" class="touch">
+      <div class="stick" id="t-stick"><i></i></div>
+      <div class="pads"><button id="t-boost">Boost</button><button id="t-hand">Drift</button><button id="t-brake">Brake</button><button id="t-go">Go</button></div>
+    </div>
+  </div>
+
+  <div id="pause" class="modal"><div class="sheet small">
+    <h2 id="p-title">Paused</h2>
+    <button id="p-resume" class="go">Resume</button>
+    <button id="p-restart" class="plain">Restart</button>
+    <button data-room="Play with friends" class="plain">Play with friends</button>
+    <button id="p-keys" class="plain">Controls</button>
+    <button id="p-quit" class="plain">Back to the planet</button>
+  </div></div>
+
+  <div id="finish" class="modal"><div class="sheet">
+    <h2 id="f-title"></h2>
+    <p id="f-sub" class="hint"></p>
+    <table><tbody id="f-table"></tbody></table>
+    <button id="f-next" class="go" hidden>Next round</button>
+    <button id="f-again" class="plain">Race again</button>
+    <p id="f-wait" class="hint" hidden></p>
+    <button id="f-quit" class="plain">Back to the planet</button>
+  </div></div>
+
+  <dialog id="d-room"><h2 id="r-title">Play with friends</h2>
+    <label class="field">Your name<input id="r-name" maxlength="20" autocomplete="nickname" spellcheck="false" /></label>
+    <p id="r-problem" class="problem" role="alert" hidden></p>
+    <div id="r-out">
+      <p>Race, roam or build a town together, up to eight of you. Open a room and send the link, or type the code you were given.</p>
+      <button id="r-new" class="go">Open a room</button>
+      <form id="r-join" class="code"><input id="r-code" maxlength="8" placeholder="Room code" aria-label="Room code" autocomplete="off" autocapitalize="characters" spellcheck="false" /><button class="plain">Join</button></form>
+    </div>
+    <div id="r-in" hidden>
+      <ul id="r-list" class="people-list"></ul>
+      <p id="r-tip"></p>
+      <button id="r-copy" class="go">Copy link</button>
+      <button id="r-leave" class="plain">Leave the room</button>
+    </div>
+    <form method="dialog"><button class="plain">Close</button></form>
+  </dialog>
+  <dialog id="d-keys"><h2>Controls</h2>
+    <label class="field">Keys<select id="k-profile"><option value="both">WASD or arrow keys</option><option value="arrows">Arrow keys, right hand</option><option value="custom">Custom</option></select></label>
+    <p id="k-tip" class="hint" aria-live="polite">Click a key to change it.</p>
+    <ul id="k-list" class="keys"></ul>
+    <p class="hint">Gamepad: right trigger to go, left trigger to brake, A handbrake, X or RB boost, Y view, B reset.</p>
+    <form method="dialog"><button class="plain">Close</button></form>
+  </dialog>
+  <dialog id="d-about"><h2>Data and credits</h2>
+    <p>The planet is real; the last few metres are not. Hills, canyons and craters down to 18 m come from orbiter data. Smaller bumps, ripples, ledges and every rock are generated to look like Mars. The car's grip, thrusters and top speed are made up for racing; gravity is Mars's own 3.71 m/s².</p>
+    <dl class="credits">
+      <dt>Elevation</dt><dd>MESA v1, 18 m: W. H. Mitchell, G. Stucky de Quay, T. A. Goudge, E. Li, R. Quayum, W. T. Freeman and J. T. Perron (2026), Planetary DEMs, MIT, from the <a href="https://registry.opendata.aws/mesa-mars-dem/" target="_blank" rel="noopener">Registry of Open Data on AWS</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Resampled, with small-scale detail added.</dd>
+      <dt>Photos from orbit</dt><dd>Global CTX Mosaic of Mars, NASA/JPL/MSSS/The Murray Lab, streamed from Esri. J. L. Dickson et al. (2024), <a href="https://doi.org/10.1029/2024EA003555" target="_blank" rel="noopener">doi:10.1029/2024EA003555</a>.</dd>
+      <dt>Rovers today</dt><dd>Curiosity and Perseverance stand where NASA's "Where is the rover?" maps last placed them (NASA/JPL-Caltech). The models are made for this game.</dd>
+      <dt>Moons</dt><dd>Phobos and Deimos follow their real orbits, drawn 12 and 20 times too large and moving 12 times too fast, so you can see them.</dd>
+      <dt>Colour</dt><dd>Mars Viking Colorized Global Mosaic, MDIM 2.1, NASA/JPL/USGS, from NASA's Mars Trek. Public domain.</dd>
+      <dt>Names</dt><dd>IAU/USGS Gazetteer of Planetary Nomenclature.</dd>
+      <dt>Ground and rock scans</dt><dd><a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a>, CC0.</dd>
+      <dt>Inspired by</dt><dd><a href="https://marsgps.org" target="_blank" rel="noopener">MarsGPS</a> by Annas Rahman. This game shares its public data sources, not its code or models.</dd>
+    </dl>
+    <form method="dialog"><button class="plain">Close</button></form>
+  </dialog>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
